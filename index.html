@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 10 Complete Production Workflow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+        
+        header .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        header .stat {
+            text-align: center;
+        }
+        
+        header .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+        }
+        
+        header .stat-label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .legend h2 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+        
+        .legend-item.green {
+            background: #D4EDDA;
+            border-color: #155724;
+            color: #155724;
+        }
+        
+        .legend-item.yellow {
+            background: #FFF3CD;
+            border-color: #856404;
+            color: #856404;
+        }
+        
+        .legend-item.red {
+            background: #F8D7DA;
+            border-color: #721C24;
+            color: #721C24;
+        }
+        
+        .legend-item.purple {
+            background: #E0BBE4;
+            border-color: #5D3A8C;
+            color: #5D3A8C;
+        }
+        
+        .legend-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        .legend-content strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .legend-content span {
+            font-size: 0.9em;
+        }
+        
+        nav {
+            background: #2c3e50;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #2a5298;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box h3 {
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            line-height: 1.6;
+            color: #495057;
+        }
+        
+        .info-box ul {
+            margin-left: 25px;
+            line-height: 1.8;
+            color: #495057;
+        }
+        
+        .phase-section {
+            margin-bottom: 50px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .phase-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 30px;
+        }
+        
+        .phase-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+        
+        .phase-header .phase-meta {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        .phase-content {
+            padding: 30px;
+        }
+        
+        .mermaid-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .task-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .task-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid;
+        }
+        
+        .task-item.green {
+            background: #D4EDDA;
+            border-color: #155724;
+        }
+        
+        .task-item.yellow {
+            background: #FFF3CD;
+            border-color: #856404;
+        }
+        
+        .task-item.red {
+            background: #F8D7DA;
+            border-color: #721C24;
+        }
+        
+        .task-item.purple {
+            background: #E0BBE4;
+            border-color: #5D3A8C;
+        }
+        
+        .task-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .task-meta {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            header .stats {
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            .legend-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form 10 Complete Production Workflow</h1>
+            <div class="subtitle">Corporate Spin-Off Registration Statement | Build VDR → Draft Form 10 → SEC Filing</div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">178</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Phases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Decision Gates</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">20-28</span>
+                    <span class="stat-label">Weeks Duration</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="legend">
+            <h2>🎨 Task Classification Legend</h2>
+            <div class="legend-grid">
+                <div class="legend-item green">
+                    <div class="legend-icon">🟢</div>
+                    <div class="legend-content">
+                        <strong>LLM-READY (115 tasks, 65%)</strong>
+                        <span>Fully automated - data extraction, tables, templates, formatting</span>
+                    </div>
+                </div>
+                <div class="legend-item yellow">
+                    <div class="legend-icon">🟡</div>
+                    <div class="legend-content">
+                        <strong>HYBRID (42 tasks, 24%)</strong>
+                        <span>LLM drafts initial content → Expert reviews & approves</span>
+                    </div>
+                </div>
+                <div class="legend-item red">
+                    <div class="legend-icon">🔴</div>
+                    <div class="legend-content">
+                        <strong>HUMAN-ONLY (21 tasks, 12%)</strong>
+                        <span>Professional judgment (audit, legal, Board decisions)</span>
+                    </div>
+                </div>
+                <div class="legend-item purple">
+                    <div class="legend-icon">💎</div>
+                    <div class="legend-content">
+                        <strong>DECISION GATE (7 gates)</strong>
+                        <span>Multi-party approval checkpoint with go/no-go decision</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav>
+            <h3>📊 Navigate to Phase</h3>
+            <ul>
+                <li><a href="#phase0">P0: Transaction Planning</a></li>
+                <li><a href="#phase1">P1: Carveout Financials ⚠️</a></li>
+                <li><a href="#phase2">P2: Separation Agreements</a></li>
+                <li><a href="#phase3">P3: Financing</a></li>
+                <li><a href="#phase4">P4: Business Intelligence</a></li>
+                <li><a href="#phase5">P5: Valuation</a></li>
+                <li><a href="#phase6">P6: Governance</a></li>
+                <li><a href="#phase7">P7: Risk & Legal</a></li>
+                <li><a href="#phase8">P8: VDR Assembly</a></li>
+                <li><a href="#phase9">P9: Form 10 Drafting</a></li>
+                <li><a href="#phase10">P10: QC & Filing</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <div class="info-box">
+                <h3>📋 About This Workflow</h3>
+                <p><strong>Design Principle:</strong> Each task is granular enough for execution with >90% confidence</p>
+                <p><strong>Structure:</strong> Build complete Virtual Data Room (342+ files) → Extract to draft Form 10 → SEC filing</p>
+                <p><strong>Duration:</strong> 20-28 weeks (5-7 months) from transaction planning to SEC filing</p>
+                <p><strong>Critical Path:</strong> Phase 1 (Carveout Audit) is the 8-12 week bottleneck that cannot be compressed</p>
+            </div>
+            
+            <!-- PHASE 0 -->
+            <div class="phase-section" id="phase0">
+                <div class="phase-header">
+                    <h2>⬛ Phase 0: Transaction Planning</h2>
+                    <div class="phase-meta">Duration: 2-4 weeks | Parties: Board + Management + Advisors | Tasks: 5</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Establish transaction framework and engage advisors before any VDR documents exist.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T00{{"💎 T00: Board Spin-Off Decision"}}
+    T01["🔴 T01: Define Transaction Structure<br/>👥 Mgmt + Legal + Tax<br/>📁 VDR: 01.02.01<br/>⏱ 1 wk"]
+    T02["🔴 T02: Define Carveout Scope<br/>👥 Mgmt + Accounting<br/>📁 VDR: 01.01.01<br/>⏱ 1 wk"]
+    T03["🔴 T03: Engage Advisors<br/>👥 Mgmt + Procurement<br/>📁 Engagement letters<br/>⏱ 1 wk"]
+    T04["🟡 T04: Create Project Schedule<br/>👥 LLM → PM validates<br/>⏱ 3 days"]
+    
+    T00 -->|APPROVED| T01
+    T01 --> T02
+    T02 --> T03
+    T03 --> T04
+    
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef purple fill:#E0BBE4,stroke:#5D3A8C,stroke-width:3px
+    
+    class T01,T02,T03 red
+    class T04 yellow
+    class T00 purple
+                        </div>
+                    </div>
+                    
+                    <ul class="task-list">
+                        <li class="task-item purple">
+                            <strong>💎 T00: Board Spin-Off Decision</strong>
+                            Board of Directors approves spin-off transaction
+                        </li>
+                        <li class="task-item red">
+                            <strong>🔴 T01: Define Transaction Structure</strong>
+                            Management + Legal + Tax define tax-free structure, debt arrangements, dividend policy
+                            <div class="task-meta">📁 VDR: 01.02.01 Transaction Summary | ⏱ 1 week</div>
+                        </li>
+                        <li class="task-item red">
+                            <strong>🔴 T02: Define Carveout Scope</strong>
+                            Management + Accounting determine which assets/liabilities transfer to Spinco
+                            <div class="task-meta">📁 VDR: 01.01.01 Background to Separation | ⏱ 1 week</div>
+                        </li>
+                        <li class="task-item red">
+                            <strong>🔴 T03: Engage Advisors</strong>
+                            Select and engage audit firm, legal counsel, tax advisors, investment banks
+                            <div class="task-meta">📁 VDR: Engagement letters | ⏱ 1 week</div>
+                        </li>
+                        <li class="task-item yellow">
+                            <strong>🟡 T04: Create Project Schedule Template</strong>
+                            LLM generates Gantt chart from task list → Project Manager validates timeline
+                            <div class="task-meta">⏱ 3 days</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASE 1 -->
+            <div class="phase-section" id="phase1">
+                <div class="phase-header">
+                    <h2>🟥 Phase 1: Build Carveout Financials ⚠️ CRITICAL PATH</h2>
+                    <div class="phase-meta">Duration: 8-12 weeks | Parties: Accounting + External Auditors | Tasks: 34</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Create audited carved-out financial statements from parent company general ledger. <strong>This is the CRITICAL PATH bottleneck.</strong></p>
+                    
+                    <div class="info-box">
+                        <h3>⚠️ Why Critical Path?</h3>
+                        <p>The external audit process (T39) takes 4-6 weeks and <strong>cannot be compressed</strong>. All downstream phases depend on receiving a clean audit opinion. Phases 2-7 run in parallel during the audit to maximize efficiency.</p>
+                    </div>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T10["🔴 T10: Design Carveout Methodology<br/>👥 Acct + Auditors<br/>📁 VDR: 04.03.01<br/>⏱ 2 wks"]
+    T11["🟡 T11: Extract GL from Parent<br/>👥 LLM → Acct validates<br/>⏱ 1 wk"]
+    T12["🟡 T12: Apply Cost Allocations<br/>👥 LLM → Acct validates<br/>⏱ 3 wks"]
+    T13["🟢 T13: Build Income Statement<br/>👥 LLM builds<br/>⏱ 2 days"]
+    T14["🟢 T14: Build Balance Sheet<br/>👥 LLM builds<br/>⏱ 2 days"]
+    T15["🟡 T15: Build CFS - Operating<br/>👥 LLM → Acct validates<br/>⏱ 3 days"]
+    T16["🟢 T16: Build CFS - Investing<br/>👥 LLM builds<br/>⏱ 1 day"]
+    T17["🟢 T17: Build CFS - Financing<br/>👥 LLM builds<br/>⏱ 1 day"]
+    T18["🟢 T18: Build Equity/Investment Stmt<br/>👥 LLM builds<br/>⏱ 1 day"]
+    T19_38["🟢 T19-38b: Draft 16 Footnotes<br/>👥 LLM drafts → Acct reviews<br/>📁 Notes 1-16<br/>⏱ 3 wks"]
+    T39["🔴 T39: External Audit<br/>👥 Audit Firm<br/>⏱ 4-6 wks ⚠️ BOTTLENECK"]
+    T40{{"💎 T40: Audit Opinion Gate"}}
+    
+    T10 --> T11
+    T11 --> T12
+    T12 --> T13 & T14
+    T13 & T14 --> T15
+    T15 --> T16 & T17 & T18
+    T16 & T17 & T18 --> T19_38
+    T19_38 --> T39
+    T39 --> T40
+    T40 -.->|QUALIFIED| T13
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    classDef purple fill:#E0BBE4,stroke:#5D3A8C,stroke-width:3px
+    
+    class T13,T14,T16,T17,T18,T19_38 green
+    class T11,T12,T15 yellow
+    class T10,T39 red
+    class T40 purple
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; color: #2a5298;">Key Task Groups:</h3>
+                    <ul class="task-list">
+                        <li class="task-item red">
+                            <strong>🔴 T10: Design Carveout Methodology</strong>
+                            Accounting + Auditors document allocation methodologies and stand-alone adjustments
+                            <div class="task-meta">📁 VDR: 04.03.01 | ⏱ 2 weeks</div>
+                        </li>
+                        <li class="task-item yellow">
+                            <strong>🟡 T11-12: Extract GL & Apply Allocations</strong>
+                            LLM extracts Spinco accounts from parent GL, applies allocation formulas → Accounting validates
+                            <div class="task-meta">⏱ 4 weeks total</div>
+                        </li>
+                        <li class="task-item green">
+                            <strong>🟢 T13-18: Build Financial Statements (6 tasks)</strong>
+                            LLM builds Income Statement, Balance Sheet, Cash Flow Statement (3 sections), Equity/Parent Investment Statement
+                            <div class="task-meta">📁 VDR: 04.02.04 | ⏱ 2 weeks</div>
+                        </li>
+                        <li class="task-item green">
+                            <strong>🟢 T19-38b: Draft 16 Financial Statement Notes (20 tasks)</strong>
+                            LLM drafts → Accounting reviews: Policies, Pronouncements, Revenue/Geographic, Investments, Fair Value, Debt, Leases, Equity, Stock Comp, Taxes, Restructuring, EPS, Commitments, Related Parties, Summarized Financial Info (equity investees), Legal, Subsequent Events
+                            <div class="task-meta">📁 VDR: Notes 1-16 | ⏱ 3 weeks</div>
+                        </li>
+                        <li class="task-item red">
+                            <strong>🔴 T39: External Audit Execution</strong>
+                            External audit firm audits carved-out financials, tests allocations, evaluates presentation
+                            <div class="task-meta">📁 VDR: 04.08.02 | ⏱ 4-6 weeks ⚠️ BOTTLENECK</div>
+                        </li>
+                        <li class="task-item purple">
+                            <strong>💎 T40: Audit Opinion Gate</strong>
+                            Auditors + Accounting + Management review audit results. Decision: Clean opinion obtained?
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASES 2-7 SUMMARY -->
+            <div class="info-box">
+                <h3>⏱ Phases 2-7: Parallel VDR Document Generation (During Audit)</h3>
+                <p>While Phase 1 audit is in progress (8-12 weeks), the following phases run in parallel to build all VDR documents:</p>
+                <ul>
+                    <li><strong>Phase 2:</strong> Draft 7+ separation agreements (SDA, TMA, EMA, TSA, IP, Trademark, RRA, Manufacturing)</li>
+                    <li><strong>Phase 3:</strong> Arrange financing & design capital structure (if applicable)</li>
+                    <li><strong>Phase 4:</strong> Build business intelligence documents (revenue tables, competitor analysis, product portfolio)</li>
+                    <li><strong>Phase 5:</strong> Create management forecasts (VDR-only) + build pro forma financials (Form 10)</li>
+                    <li><strong>Phase 6:</strong> Draft governance documents (Certificate, Bylaws, Charters, Board bios, equity plans)</li>
+                    <li><strong>Phase 7:</strong> Compile risk factors and legal documentation</li>
+                </ul>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase-section" id="phase2">
+                <div class="phase-header">
+                    <h2>🟦 Phase 2: Separation Agreements</h2>
+                    <div class="phase-meta">Duration: 6-10 weeks (parallel) | Parties: Legal Counsel | Tasks: 12</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Draft legal agreements governing post-spin relationship between Spinco and Parent.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T50["🟢 T50: Draft SDA - Boilerplate<br/>👥 LLM populates template<br/>⏱ 1 day"]
+    T51["🔴 T51: Draft SDA - Transaction Mechanics<br/>👥 Legal negotiates<br/>📁 VDR: 05.01.01<br/>⏱ 3 wks"]
+    T52["🔴 T52: Draft TMA - Tax Provisions<br/>👥 Tax Counsel<br/>⏱ 4 wks"]
+    T53["🔴 T53: Obtain IRS Ruling<br/>👥 Tax Counsel + IRS<br/>📁 VDR: 07.02.03"]
+    T54["🟡 T54: Draft EMA - Employee Transfers<br/>👥 LLM → HR validates<br/>⏱ 2 wks"]
+    T55["🟡 T55: Draft EMA - Benefits<br/>👥 LLM → Benefits validates<br/>⏱ 2 wks"]
+    T56["🟡 T56: Draft TSA - Services<br/>👥 LLM → Ops validates<br/>⏱ 2 wks"]
+    T57["🟡 T57: Draft TSA - Pricing<br/>👥 LLM → Finance validates<br/>⏱ 1 wk"]
+    T58["🔴 T58: Draft IP License<br/>👥 Legal (IP specialists)<br/>📁 VDR: 05.04.01<br/>⏱ 2 wks"]
+    T59["🔴 T59: Draft Trademark License<br/>👥 Legal (IP specialists)<br/>📁 VDR: 05.05.01<br/>⏱ 2 wks"]
+    T60["🔴 T60: Draft Registration Rights<br/>👥 Legal (securities)<br/>📁 VDR: 05.06.01<br/>⏱ 2 wks"]
+    T60a["🔴 T60a: Draft Mfg/Supply (if applic.)<br/>👥 Legal + Commercial<br/>⏱ 3 wks"]
+    
+    T50 --> T51
+    T52 --> T53
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    
+    class T50 green
+    class T54,T55,T56,T57 yellow
+    class T51,T52,T53,T58,T59,T60,T60a red
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="phase-section" id="phase3">
+                <div class="phase-header">
+                    <h2>🟧 Phase 3: Financing & Capital Structure</h2>
+                    <div class="phase-meta">Duration: 4-6 weeks (parallel) | Parties: Treasury + Lenders | Tasks: 8</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Arrange financing and design Spinco capital structure. <strong>Note:</strong> Tasks are transaction-dependent; not all spin-offs require new debt.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T70["🔴 T70: Negotiate Term Loan (if applic.)<br/>👥 Treasury + Lenders<br/>📁 VDR: 05.07.01-03<br/>⏱ 4 wks"]
+    T71["🟢 T71: Build Cap Table - Pre-Spin<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T72["🟢 T72: Build Cap Table - Post-Spin<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T73["🟢 T73: Build Debt Waterfall (if applic.)<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T74["🟡 T74: Draft Cash Mgmt Policy (if needed)<br/>👥 LLM → Treasury validates<br/>📁 VDR: 06.05<br/>⏱ 1 wk"]
+    T75["🟡 T75: Draft Investment Policy (if needed)<br/>👥 LLM → Treasury validates<br/>📁 VDR: 06.05<br/>⏱ 3 days"]
+    T76["🟡 T76: Draft Hedging Policy (if needed)<br/>👥 LLM → Treasury validates<br/>📁 VDR: 06.06<br/>⏱ 1 wk"]
+    T77["🔴 T77: Obtain Credit Ratings (if applic.)<br/>👥 Treasury + Rating Agencies<br/>📁 VDR: 06.04<br/>⏱ 3 wks"]
+    
+    T71 --> T72
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    
+    class T71,T72,T73 green
+    class T74,T75,T76 yellow
+    class T70,T77 red
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase-section" id="phase4">
+                <div class="phase-header">
+                    <h2>🟪 Phase 4: Business Intelligence</h2>
+                    <div class="phase-meta">Duration: 4-6 weeks (parallel) | Parties: Management + Operations | Tasks: 12</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Compile business information and data for Form 10 disclosure.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T80["🟢 T80: Build Revenue by Product Table<br/>👥 LLM aggregates<br/>⏱ 2 hrs"]
+    T81["🟢 T81: Build Revenue by Geography Table<br/>👥 LLM aggregates<br/>⏱ 2 hrs"]
+    T82["🟢 T82: Extract Competitor Market Share<br/>👥 LLM extracts<br/>⏱ 1 day"]
+    T83["🟢 T83: Build Competitor Profiles<br/>👥 LLM summarizes<br/>⏱ 1 day"]
+    T84["🟢 T84: Build Manufacturing Footprint Table<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T85["🟢 T85: Extract JV/Investment Key Terms<br/>👥 LLM extracts<br/>⏱ 3 hrs"]
+    T86["🟢 T86: Build Product Portfolio Table<br/>👥 LLM builds<br/>⏱ 3 hrs"]
+    T87["🟢 T87: Build R&D Investment Table<br/>👥 LLM aggregates<br/>⏱ 2 hrs"]
+    T88["🟢 T88: Build Patent Portfolio Summary<br/>👥 LLM aggregates<br/>⏱ 2 hrs"]
+    T89["🟢 T89: Build Employee Census Table<br/>👥 LLM aggregates<br/>⏱ 2 hrs"]
+    T90["🟡 T90: Extract Compensation Philosophy<br/>👥 LLM → Comp Committee validates<br/>⏱ 1 wk"]
+    T91["🟢 T91: Build Exec Compensation Table<br/>👥 LLM builds<br/>⏱ 4 hrs"]
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    
+    class T80,T81,T82,T83,T84,T85,T86,T87,T88,T89,T91 green
+    class T90 yellow
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="phase-section" id="phase5">
+                <div class="phase-header">
+                    <h2>🟩 Phase 5: Valuation & Fairness</h2>
+                    <div class="phase-meta">Duration: 3-4 weeks (parallel) | Parties: FP&A + Investment Banks | Tasks: 7</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Build financial forecasts (VDR-only) and pro forma financial information (Form 10).</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T95["🟡 T95: Build Revenue Forecast (VDR only)<br/>👥 LLM → Mgmt sets assumptions<br/>📁 VDR: 04.06.01<br/>⏱ 3 wks"]
+    T96["🟡 T96: Build OpEx Forecast (VDR only)<br/>👥 LLM → Mgmt validates<br/>📁 VDR: 04.06.02"]
+    T97["🟡 T97: Build CapEx Forecast (VDR only)<br/>👥 LLM → Ops validates<br/>📁 VDR: 04.06.03"]
+    T98["🟢 T98: Build Pro Forma Adjustments<br/>👥 LLM builds<br/>⏱ 3 days"]
+    T99["🟢 T99: Apply PF Adj to Income Stmt<br/>👥 LLM applies<br/>⏱ 2 hrs"]
+    T100["🟢 T100: Apply PF Adj to Balance Sheet<br/>👥 LLM applies<br/>⏱ 2 hrs"]
+    T101["🔴 T101: Obtain Fairness Opinions (if applic.)<br/>👥 Investment Banks<br/>📁 VDR: 14.05<br/>⏱ 3 wks"]
+    
+    T95 --> T96 & T97
+    T98 --> T99 & T100
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    
+    class T98,T99,T100 green
+    class T95,T96,T97 yellow
+    class T101 red
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>📝 Note on Forecasts vs. Pro Formas</h3>
+                        <p><strong>T95-T97 (Forecasts):</strong> VDR documents only, typically NOT disclosed in Form 10 (forward-looking statements)</p>
+                        <p><strong>T98-T100 (Pro Formas):</strong> Required for Form 10 per Regulation S-X Article 11</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase-section" id="phase6">
+                <div class="phase-header">
+                    <h2>🟨 Phase 6: Governance</h2>
+                    <div class="phase-meta">Duration: 3-4 weeks (parallel) | Parties: Legal + Management | Tasks: 11</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Establish Spinco governance structure and documentation.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T105["🟢 T105: Draft Certificate - Boilerplate<br/>👥 LLM populates<br/>⏱ 2 hrs"]
+    T106["🟡 T106: Draft Certificate - Capital Stock<br/>👥 LLM → Legal validates<br/>⏱ 1 wk"]
+    T107["🟢 T107: Draft Bylaws<br/>👥 LLM customizes template<br/>⏱ 1 day"]
+    T108["🟢 T108: Draft Audit Committee Charter<br/>👥 LLM customizes<br/>⏱ 2 hrs"]
+    T109["🟢 T109: Draft Comp Committee Charter<br/>👥 LLM customizes<br/>⏱ 2 hrs"]
+    T110["🟢 T110: Draft Code of Ethics<br/>👥 LLM customizes<br/>⏱ 3 hrs"]
+    T111["🟢 T111: Build Board Composition Table<br/>👥 LLM builds<br/>⏱ 1 hr"]
+    T112["🟢 T112: Draft Director Biographies<br/>👥 LLM converts resumes<br/>⏱ 30 min each"]
+    T113["🟢 T113: Build Executive Officer Table<br/>👥 LLM builds<br/>⏱ 1 hr"]
+    T114["🟡 T114: Draft LTIP Plan<br/>👥 LLM → Legal/Comp validates<br/>⏱ 3 wks"]
+    T115["🟡 T115: Draft ESPP Plan<br/>👥 LLM → Legal validates<br/>⏱ 2 wks"]
+    
+    T105 --> T106
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    
+    class T105,T107,T108,T109,T110,T111,T112,T113 green
+    class T106,T114,T115 yellow
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="phase-section" id="phase7">
+                <div class="phase-header">
+                    <h2>🟧 Phase 7: Risk & Legal</h2>
+                    <div class="phase-meta">Duration: 2-3 weeks (parallel) | Parties: Legal Counsel | Tasks: 9</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Compile risk factors and legal documentation.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T120["🟢 T120: Extract Parent Risk Factors<br/>👥 LLM extracts<br/>⏱ 1 hr"]
+    T121["🟡 T121: Filter Risks for Spinco<br/>👥 LLM → Legal validates<br/>⏱ 1 wk"]
+    T122["🟡 T122: Generate Spin-Off Risks<br/>👥 LLM → Legal validates<br/>⏱ 1 wk"]
+    T123["🟡 T123: Draft JV/Investee Risk<br/>👥 LLM → Legal validates<br/>⏱ 4 hrs"]
+    T124["🟢 T124: Build Litigation Register<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T125["🟡 T125: Draft Litigation Descriptions<br/>👥 LLM → Legal reviews<br/>⏱ 1 wk"]
+    T126["🟢 T126: Build Environmental Permits Table<br/>👥 LLM builds<br/>⏱ 2 hrs"]
+    T127["🟢 T127: Extract Cybersecurity Framework<br/>👥 LLM extracts<br/>⏱ 4 hrs"]
+    T128["🟡 T128: Draft Cyber Incident (if applic.)<br/>👥 LLM → Legal/IT validate<br/>⏱ 1 day"]
+    
+    T120 --> T121
+    T121 --> T122
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    
+    class T120,T124,T126,T127 green
+    class T121,T122,T123,T125,T128 yellow
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="phase-section" id="phase8">
+                <div class="phase-header">
+                    <h2>🟦 Phase 8: VDR Assembly</h2>
+                    <div class="phase-meta">Duration: 1-2 weeks | Parties: Multi-Party Coordination | Tasks: 5</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Organize all documents into Virtual Data Room and obtain Board approval to draft Form 10.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T130["🟢 T130: Create VDR Folder Structure<br/>👥 LLM creates 16 folders<br/>⏱ 2 hrs"]
+    T131["🟢 T131: Generate VDR File Index<br/>👥 LLM builds Excel index<br/>⏱ 3 hrs"]
+    T132["🟢 T132: Organize Documents into VDR<br/>👥 LLM organizes 342+ files<br/>⏱ 1 day"]
+    T133{{"💎 T133: VDR Completeness Review<br/>👥 Legal + Acct + Advisors"}}
+    T134{{"💎 T134: Board Approval to Draft Form 10<br/>👥 Board of Directors"}}
+    
+    T130 --> T131
+    T131 --> T132
+    T132 --> T133
+    T133 -->|COMPLETE| T134
+    T133 -.->|GAPS| P1["Return to relevant phase"]
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef purple fill:#E0BBE4,stroke:#5D3A8C,stroke-width:3px
+    
+    class T130,T131,T132 green
+    class T133,T134 purple
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>📁 VDR Structure: 16 Folders, 342+ Files</h3>
+                        <p>01: Transaction Overview (8) | 02: Governance (28) | 03: SEC Filings (110) | 04: Financial (21) | 05: Agreements (9) | 06: Treasury (25) | 07: Tax/Legal (22) | 08: Commercial (6) | 09: Operations (10) | 10: Technology/IP (16) | 11: HR/Comp (31) | 12: IT (5) | 13: Real Estate/EHS (4) | 14: Valuation (17) | 15: Readiness (7) | 16: Appendices (23)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 9 -->
+            <div class="phase-section" id="phase9">
+                <div class="phase-header">
+                    <h2>🟩 Phase 9: Form 10 Drafting (From Complete VDR)</h2>
+                    <div class="phase-meta">Duration: 4-6 weeks | Parties: LLM + Expert Reviewers | Tasks: 94</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Extract information from complete, organized VDR to draft all Form 10 sections. <strong>This is where LLM provides maximum value.</strong></p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    subgraph Item8["Item 8: Financial Statements"]
+        T140_163["🟢 T140-163: Extract Financials<br/>4 statements + 16 notes + pro formas<br/>⏱ 1 wk"]
+    end
+    
+    subgraph Item7["Item 7: MD&A"]
+        T165_187["🟡 T165-187: Draft MD&A<br/>Revenue, margins, cash flows, risk<br/>⏱ 2 wks"]
+    end
+    
+    subgraph Item1["Item 1 & 1C: Business & Cybersecurity"]
+        T190_204["🟢 T190-204: Draft Business<br/>Products, mfg, competition, IP<br/>⏱ 1 wk"]
+        T205a_c["🟡 T205a-c: Item 1C Cybersecurity<br/>MANDATORY (Dec 2023)<br/>⏱ 3 days"]
+    end
+    
+    subgraph Other["Other Items"]
+        T210_252["🟢 T210-252: Items 1A, 2-16<br/>Risks, properties, governance, comp<br/>Complete assembly + TOC<br/>⏱ 1.5 wks"]
+    end
+    
+    T140_163 --> T210_252
+    T165_187 --> T210_252
+    T190_204 --> T205a_c
+    T205a_c --> T210_252
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    
+    class T140_163,T190_204,T210_252 green
+    class T165_187,T205a_c yellow
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; color: #2a5298;">Item 1C - Cybersecurity (MANDATORY)</h3>
+                    <div class="info-box" style="background: #FFF3CD; border-color: #856404;">
+                        <p style="color: #856404;"><strong>SEC Requirement:</strong> Effective December 18, 2023 for all Exchange Act registrants</p>
+                        <ul style="color: #856404;">
+                            <li><strong>T205a:</strong> 🟡 Draft Risk Management & Strategy (LLM → CISO validates)</li>
+                            <li><strong>T205b:</strong> 🟡 Draft Governance & Oversight (LLM → Board validates)</li>
+                            <li><strong>T205c:</strong> 🔴 Disclose Material Incidents (Human judgment on materiality)</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; color: #2a5298;">All 16 Form 10 Items Covered:</h3>
+                    <ul style="line-height: 2; margin-left: 25px; margin-top: 15px;">
+                        <li><strong>Item 1:</strong> Business (T190-204) - Products, manufacturing, competition, IP, human capital</li>
+                        <li><strong>Item 1C:</strong> Cybersecurity (T205a-c) - Risk mgmt, governance, incidents</li>
+                        <li><strong>Item 1A:</strong> Risk Factors (T210-213) - 50+ risks in 6 categories</li>
+                        <li><strong>Item 2:</strong> Properties (T215-216) - Real estate portfolio</li>
+                        <li><strong>Item 3:</strong> Legal Proceedings (T218-219) - Material litigation</li>
+                        <li><strong>Item 7:</strong> MD&A (T165-187) - Results, liquidity, market risk</li>
+                        <li><strong>Item 8:</strong> Financial Statements (T140-163) - Audited financials + pro formas</li>
+                        <li><strong>Items 10-14:</strong> Governance & Compensation (T230-241) - Board, officers, compensation tables</li>
+                        <li><strong>Items 15-16:</strong> Exhibits & Assembly (T245-252) - Exhibit index, certifications, TOC</li>
+                        <li><strong>Arrangements:</strong> With Parent Company (T220-227) - All separation agreement summaries</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PHASE 10 -->
+            <div class="phase-section" id="phase10">
+                <div class="phase-header">
+                    <h2>🟥 Phase 10: Quality Control & SEC Filing</h2>
+                    <div class="phase-meta">Duration: 2-3 weeks | Parties: Multi-Party Coordination | Tasks: 18</div>
+                </div>
+                <div class="phase-content">
+                    <p><strong>Purpose:</strong> Final quality control, management/Board approvals, and SEC filing.</p>
+                    
+                    <div class="mermaid-container">
+                        <div class="mermaid">
+graph TB
+    T255_256["🟢 T255-256: Cross-Reference Check<br/>LLM validates 30+ consistency points<br/>⏱ 2 hrs"]
+    T257{{"💎 T257: Cross-Reference Gate<br/>Legal + Acct + Mgmt"}}
+    T258_259["🔴/🟢 T258-259: Resolve & Apply Fixes<br/>SMEs resolve → LLM applies<br/>⏱ 1-2 days"]
+    T260_263["🟢 T260-263: Final QC Checks<br/>Spelling, names, dates, formatting<br/>⏱ 1 hr"]
+    T264{{"💎 T264: Management Review<br/>Mgmt + CFO + GC<br/>⏱ 1 wk"}}
+    T265["🟡 T265: Apply Management Changes<br/>LLM edits → Mgmt validates<br/>⏱ 1 day"]
+    T266{{"💎 T266: Board Authorization<br/>Board of Directors"}}
+    T267_268["🟢/🟡 T267-268: Signatures & EDGAR<br/>LLM compiles → Legal validates<br/>⏱ 1 day"]
+    T269_272["🔴 T269-272: SEC Filing & Response<br/>Legal Counsel files and responds<br/>⏱ 2-4 wks"]
+    
+    T255_256 --> T257
+    T257 --> T258_259
+    T258_259 --> T260_263
+    T260_263 --> T264
+    T264 -->|APPROVED| T266
+    T264 -.->|CHANGES| T265
+    T265 --> T264
+    T266 -->|AUTHORIZED| T267_268
+    T267_268 --> T269_272
+    
+    classDef green fill:#D4EDDA,stroke:#155724,stroke-width:2px
+    classDef yellow fill:#FFF3CD,stroke:#856404,stroke-width:2px
+    classDef red fill:#F8D7DA,stroke:#721C24,stroke-width:2px
+    classDef purple fill:#E0BBE4,stroke:#5D3A8C,stroke-width:3px
+    
+    class T255_256,T260_263 green
+    class T265 yellow
+    class T269_272 red
+    class T257,T264,T266 purple
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; color: #2a5298;">Quality Control Process:</h3>
+                    <ul class="task-list">
+                        <li class="task-item green">
+                            <strong>🟢 T255-256: Automated Cross-Reference Check</strong>
+                            LLM validates 30+ consistency points (net income, revenue, assets, debt, shares consistent everywhere)
+                            <div class="task-meta">⏱ 2 hours</div>
+                        </li>
+                        <li class="task-item purple">
+                            <strong>💎 T257: Cross-Reference Gate</strong>
+                            Legal + Accounting + Management review flagged discrepancies
+                        </li>
+                        <li class="task-item green">
+                            <strong>🟢 T260-263: Final QC Checks</strong>
+                            LLM validates spelling, company name consistency, date consistency, number formatting
+                            <div class="task-meta">⏱ 1 hour total</div>
+                        </li>
+                        <li class="task-item purple">
+                            <strong>💎 T264: Management Review Gate</strong>
+                            Senior Management + CFO + General Counsel comprehensive review
+                            <div class="task-meta">⏱ 1 week</div>
+                        </li>
+                        <li class="task-item purple">
+                            <strong>💎 T266: Board Authorization Gate</strong>
+                            Board of Directors authorizes SEC filing
+                        </li>
+                        <li class="task-item red">
+                            <strong>🔴 T269-272: SEC Filing & Comment Response</strong>
+                            Legal files via EDGAR, monitors for SEC comments, drafts responses
+                            <div class="task-meta">⏱ 2-4 weeks</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>📊 Complete Workflow Statistics</h3>
+                <ul>
+                    <li><strong>Total Tasks:</strong> 178 across 11 phases</li>
+                    <li><strong>LLM Distribution:</strong> 65% LLM-Ready | 24% Hybrid | 12% Human-Only</li>
+                    <li><strong>Decision Gates:</strong> 7 critical multi-party checkpoints</li>
+                    <li><strong>Total Duration:</strong> 20-28 weeks (5-7 months) from planning to filing</li>
+                    <li><strong>Critical Path:</strong> Phase 1 audit (8-12 weeks, cannot be compressed)</li>
+                    <li><strong>VDR Size:</strong> 342+ files organized in 16 folders</li>
+                    <li><strong>Form 10 Size:</strong> 200-300 pages with 16 Items + exhibits</li>
+                </ul>
+            </div>
+
+        </main>
+        
+        <footer>
+            <p><strong>Form 10 Complete Production Workflow</strong></p>
+            <p>Corporate Spin-Off Registration Statement | 178 Tasks | 11 Phases | 7 Gates</p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+                Build Complete VDR → Extract to Draft Form 10 → SEC Filing
+            </p>
+            <p style="font-size: 0.85em; opacity: 0.7; margin-top: 10px;">
+                65% LLM-Ready | 24% Hybrid | 12% Human-Only | 20-28 Weeks Duration
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#D4EDDA',
+                primaryTextColor: '#155724',
+                primaryBorderColor: '#155724',
+                lineColor: '#2a5298',
+                secondaryColor: '#FFF3CD',
+                tertiaryColor: '#F8D7DA'
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
